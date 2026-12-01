@@ -118,12 +118,12 @@ Send OTP
 
   <button
     type="button"
-    onclick="alert('Customer OTP login will be connected in the next step.')"
+    onclick="sendQuickFixOTP()"
     style="width:100%;padding:14px;background:#ff8a32;color:#17243a;border:0;border-radius:10px;font-weight:bold"
   >
     Send OTP
   </button>
-
+<div id="recaptcha-container"></div>
   <p style="font-size:13px;color:#777">
     Login securely to view your bookings.
   </p>
@@ -166,6 +166,33 @@ Send OTP
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-</script>
+<\script>import { RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+window.sendQuickFixOTP = async function () {
+  const phone = document.getElementById("customerPhone").value.trim();
+
+  if (!phone) {
+    alert("Enter your mobile number");
+    return;
+  }
+
+  try {
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "invisible"
+    });
+
+    const confirmation = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+    window.confirmationResult = confirmation;
+
+    const otp = prompt("Enter the OTP sent to your phone");
+
+    if (otp) {
+      await confirmation.confirm(otp);
+      alert("Login successful!");
+    }
+  } catch (error) {
+    alert(error.message);
+  }
+};
 </body>
 </html>
