@@ -151,5 +151,21 @@ Send OTP
   </section>
 </div>
 <script src="app.js"></script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBu_QzDTx3UA2tsu8FDGFXmK3xmQNZahxk",
+    authDomain: "quick-fixhomeservice.firebaseapp.com",
+    projectId: ,"quick-fixhomeservice",
+    storageBucket:  "quick-fixhomeservice.firebasestorage.app",
+    messagingSenderId: "3136212345",
+    appId:  "1:3136212345:web:75af65f0d3d51830d8f3a8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+</script>
 </body>
 </html>
