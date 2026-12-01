@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#155a9c">
+  <title>QuickFix Home Services</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">Q</span><span>QUICKFIX<small>HOME SERVICES</small></span></a>
+  <div class="top-actions">
+    <button id="langToggle" class="outline small">தமிழ்</button>
+    <button id="adminOpen" class="outline small" data-i18n="admin">Admin</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="tagline">FAST BOOKING • TRUSTED TECHNICIANS</p>
+      <h1 data-i18n="heroTitle">Home repairs, made easy.</h1>
+      <p data-i18n="heroText">Book a service. We connect you with a local technician.</p>
+      <a href="#booking" class="primary-link" data-i18n="bookNow">Book a service</a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="house">⌂</div><div class="tool">⚙</div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="servicesEyebrow">WHAT WE DO</p><h2 data-i18n="ourServices">Our services</h2></div></div>
+    <div class="service-grid">
+      <button class="service-card selected" data-service="AC Service"><span>❄️</span><b data-i18n="ac">AC Service</b><small data-i18n="acSub">Cleaning & repair</small></button>
+      <button class="service-card" data-service="Fridge Repair"><span>🧊</span><b data-i18n="fridge">Fridge Repair</b><small data-i18n="fridgeSub">Cooling & repair</small></button>
+      <button class="service-card" data-service="Washing Machine Repair"><span>🫧</span><b data-i18n="washer">Washing Machine</b><small data-i18n="washerSub">Repair & maintenance</small></button>
+      <button class="service-card" data-service="RO Service"><span>💧</span><b data-i18n="ro">RO Service</b><small data-i18n="roSub">Filter & water purifier</small></button>
+    </div>
+  </section>
+
+  <section class="section split" id="booking">
+    <div><p class="eyebrow" data-i18n="bookingEyebrow">CUSTOMER</p><h2 data-i18n="bookTitle">Book your service</h2><p class="muted" data-i18n="bookHelp">Share your details. Our team will contact you to confirm the booking.</p></div>
+    <form id="bookingForm" class="panel">
+      <label><span data-i18n="fullName">Full name</span><input name="name" required maxlength="70" placeholder="Your name"></label>
+      <label><span data-i18n="phone">Mobile number</span><input name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"></label>
+      <label><span data-i18n="service">Service</span><select name="service" id="serviceSelect"><option>AC Service</option><option>Fridge Repair</option><option>Washing Machine Repair</option><option>RO Service</option></select></label>
+      <label><span data-i18n="address">Full address / Village</span><textarea name="address" required rows="3" maxlength="300" placeholder="Street, village, landmark"></textarea></label>
+      <div class="form-row"><label><span data-i18n="date">Preferred date</span><input type="date" name="date" required></label><label><span data-i18n="time">Preferred time</span><select name="time"><option>9 AM – 12 PM</option><option>12 PM – 3 PM</option><option>3 PM – 6 PM</option></select></label></div>
+      <label><span data-i18n="problem">Describe the issue (optional)</span><textarea name="problem" rows="2" maxlength="300"></textarea></label>
+      <button class="primary full" type="submit" data-i18n="submitBooking">Send booking request</button>
+      <p class="tiny muted" data-i18n="bookingNote">Booking is a request, not a confirmed appointment. We will call you.</p>
+      <div id="bookingMessage" class="message" role="status"></div>
+    </form>
+  </section>
+
+  <section class="section split alt" id="technician">
+    <div><p class="eyebrow" data-i18n="partnerEyebrow">TECHNICIAN PARTNER</p><h2 data-i18n="joinTitle">Join our technician network</h2><p class="muted" data-i18n="joinText">Receive local service requests and grow your work with QuickFix.</p></div>
+    <form id="techForm" class="panel">
+      <label><span data-i18n="fullName">Full name</span><input name="name" required maxlength="70"></label>
+      <label><span data-i18n="phone">Mobile number</span><input name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10"></label>
+      <label><span data-i18n="area">Service area / Village</span><input name="area" required maxlength="100"></label>
+      <label><span data-i18n="skills">Services you can do</span><select name="skill"><option>AC Service</option><option>Fridge Repair</option><option>Washing Machine Repair</option><option>RO Service</option><option>Multiple services</option></select></label>
+      <label><span data-i18n="experience">Experience (years)</span><input name="experience" type="number" min="0" max="50" required></label>
+      <label><span data-i18n="notes">Work experience / references</span><textarea name="notes" rows="2" maxlength="300"></textarea></label>
+      <button class="primary full" type="submit" data-i18n="register">Submit registration</button>
+      <p class="tiny muted" data-i18n="techNote">Your details will be reviewed before approval. Do not submit Aadhaar or bank details in this demo form.</p>
+      <div id="techMessage" class="message" role="status"></div>
+    </form>
+  </section>
+
+  <section class="section trust">
+    <h2 data-i18n="whyTitle">Why QuickFix?</h2>
+    <div class="trust-grid"><div>✓ <b data-i18n="local">Local technicians</b></div><div>✓ <b data-i18n="clear">Clear booking process</b></div><div>✓ <b data-i18n="support">Customer support</b></div></div>
+  </section>
+</main>
+<footer><b>QUICKFIX HOME SERVICES</b><p data-i18n="footerText">Service availability and prices are confirmed by our team before the visit.</p><small>© <span id="year"></span> QuickFix</small></footer>
+
+<div class="modal-backdrop" id="adminModal" hidden>
+  <section class="modal panel">
+    <div class="modal-head"><div><p class="eyebrow">QUICKFIX</p><h2 data-i18n="adminDashboard">Admin dashboard</h2></div><button id="adminClose" type="button" class="outline small" aria-label="Close admin dashboard">✕</button></div>
+    <div id="loginArea">
+      <p class="muted" data-i18n="demoAdminNote">Demo access only. Enter the local demo PIN.</p>
+      <label><span data-i18n="pin">Admin PIN</span><input id="adminPin" type="password" inputmode="numeric" placeholder="1234"></label>
+      <button id="loginButton" class="primary full" data-i18n="login">Login</button>
+      <p class="tiny muted" data-i18n="changePin">Change the demo PIN in app.js before sharing this demo.</p>
+    </div>
+    <div id="dashboard" hidden>
+      <div class="stats"><div><strong id="bookingCount">0</strong><small data-i18n="bookings">Bookings</small></div><div><strong id="techCount">0</strong><small data-i18n="technicians">Technicians</small></div><div><strong id="commissionTotal">₹0</strong><small data-i18n="commission">Commission (entered)</small></div></div>
+      <div class="tabs"><button class="tab active" data-tab="bookingsTab" data-i18n="bookings">Bookings</button><button class="tab" data-tab="techsTab" data-i18n="technicians">Technicians</button></div>
+      <div id="bookingsTab"><div id="bookingList"></div></div>
+      <div id="techsTab" hidden><div id="techList"></div></div>
+      <button id="exportButton" class="outline full" data-i18n="export">Export data as CSV</button>
+      <button id="clearDemo" class="danger-link" data-i18n="clearDemo">Clear demo data</button>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

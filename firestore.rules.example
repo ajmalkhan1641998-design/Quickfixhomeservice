@@ -1,0 +1,21 @@
+// EXAMPLE ONLY — review and test before production.
+// Assumes Firebase Authentication and custom claims: admin, technician.
+// Customers should create booking requests; only admins/assigned technicians
+// should read or update sensitive booking fields.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function isTechnician() { return signedIn() && request.auth.token.technician == true; }
+
+    match /bookings/{bookingId} {
+      allow create: if true; // Replace with App Check + stricter validation / verified phone flow.
+      allow read, update, delete: if isAdmin();
+    }
+    match /technicians/{technicianId} {
+      allow create: if true; // Replace with verified onboarding flow and abuse protection.
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

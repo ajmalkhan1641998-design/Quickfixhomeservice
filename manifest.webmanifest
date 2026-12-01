@@ -1,0 +1,17 @@
+{
+  "name": "QuickFix Home Services",
+  "short_name": "QuickFix",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8fb",
+  "theme_color": "#155a9c",
+  "description": "Book local home appliance services",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
