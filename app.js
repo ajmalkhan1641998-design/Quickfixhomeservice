@@ -12,6 +12,20 @@ function put(key,val){localStorage.setItem(key,JSON.stringify(val))}
 function id(){return "QF"+Date.now().toString().slice(-8)}
 function applyLang(){const d=words[lang];$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});$("#langToggle").textContent=lang==="en"?"தமிழ்":"English";document.documentElement.lang=lang}
 $("#langToggle").addEventListener("click",()=>{lang=lang==="en"?"ta":"en";applyLang()});
+
+const customerLoginButton = $("#customerLoginOpen");
+
+customerLoginButton.addEventListener("click", () => {
+  const loginSection = $("#customerLogin");
+
+  loginSection.style.display = "block";
+
+  loginSection.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
 $("#year").textContent=new Date().getFullYear();
 const dateInput=$('input[name="date"]');dateInput.min=new Date().toISOString().slice(0,10);
 $$(".service-card").forEach(card=>card.addEventListener("click",()=>{$$(".service-card").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");$("#serviceSelect").value=card.dataset.service;$("#booking").scrollIntoView({behavior:"smooth"})}));
