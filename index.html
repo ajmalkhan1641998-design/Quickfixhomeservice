@@ -14,6 +14,13 @@
   <a class="brand" href="#"><span class="brand-mark">Q</span><span>QUICKFIX<small>HOME SERVICES</small></span></a>
   <div class="top-actions">
     <button id="langToggle" class="outline small">தமிழ்</button>
+    <button
+  id="customerLoginOpen"
+  class="outline small"
+  type="button"
+>
+  Customer Login
+</button>
     <button id="adminOpen" class="outline small" data-i18n="admin">Admin</button>
   </div>
 </header>
@@ -227,6 +234,16 @@ await recaptchaVerifier.render();
       button.disabled = false;
     }
   };
+<script>
+document.getElementById("customerLoginOpen").addEventListener("click", function () {
+  const login = document.getElementById("customerLogin");
+
+  login.style.display = "block";
+
+  login.scrollIntoView({
+    behavior: "smooth"
+  });
+});
 </script>
 </body>
 </html>
