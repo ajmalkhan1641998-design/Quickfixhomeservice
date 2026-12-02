@@ -92,6 +92,7 @@
   >
 
   <button
+    id="customerSendOtp"
     type="button"
     onclick="sendQuickFixOTP()"
     style="width:100%;padding:14px;background:#ff8a32;color:#17243a;border:0;border-radius:10px;font-weight:bold"
@@ -126,52 +127,99 @@
   </section>
 </div>
 <script src="app.js"></script>
-  <script type="module">
+  
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import {
-  RecaptchaVerifier,
-  signInWithPhoneNumber
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getAuth,
+    RecaptchaVerifier,
+    signInWithPhoneNumber
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
   const firebaseConfig = {
     apiKey: "AIzaSyBu_QzDTx3UA2tsu8FDGFXmK3xmQNZahxk",
     authDomain: "quick-fixhomeservice.firebaseapp.com",
     projectId: "quick-fixhomeservice",
-    storageBucket:  "quick-fixhomeservice.firebasestorage.app",
+    storageBucket: "quick-fixhomeservice.firebasestorage.app",
     messagingSenderId: "3136212345",
-    appId:  "1:3136212345:web:75af65f0d3d51830d8f3a8"
+    appId: "1:3136212345:web:75af65f0d3d51830d8f3a8"
   };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
 
+  let recaptchaVerifier = null;
 
-window.sendQuickFixOTP = async function () {
-  const phone = document.getElementById("customerPhone").value.trim();
+  window.sendQuickFixOTP = async function () {
+    const input = document.getElementById("customerPhone");
+    const rawPhone = input.value.trim();
+    const digits = rawPhone.replace(/\D/g, "");
 
-  if (!phone) {
-    alert("Enter your mobile number");
-    return;
-  }
+    let phone = "";
 
-  try {
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-      size: "invisible"
-    });
-
-    const confirmation = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
-    window.confirmationResult = confirmation;
-
-    const otp = prompt("Enter the OTP sent to your phone");
-
-    if (otp) {
-      await confirmation.confirm(otp);
-      alert("Login successful!");
+    if (rawPhone.startsWith("+")) {
+      phone = "+" + digits;
+    } else if (digits.length === 10) {
+      phone = "+91" + digits;
+    } else if (digits.length === 12 && digits.startsWith("91")) {
+      phone = "+" + digits;
     }
-  } catch (error) {
-    alert(error.message);
-  }
-};
+
+    if (!/^\+91[6-9]\d{9}$/.test(phone)) {
+      alert("Enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+
+    const button = document.getElementById("customerSendOtp");
+    button.disabled = true;
+
+    try {
+      if (!recaptchaVerifier) {
+        recaptchaVerifier = new RecaptchaVerifier(
+          auth,
+          "customerSendOtp",
+          { size: "invisible" }
+        );
+      }
+
+      const confirmation = await signInWithPhoneNumber(
+        auth,
+        phone,
+        recaptchaVerifier
+      );
+
+      window.confirmationResult = confirmation;
+
+      const otp = prompt("Enter the 6-digit OTP sent to " + phone);
+
+      if (!otp) {
+        alert("OTP verification cancelled.");
+        return;
+      }
+
+      if (!/^\d{6}$/.test(otp.trim())) {
+        alert("Please enter a valid 6-digit OTP.");
+        return;
+      }
+
+      await confirmation.confirm(otp.trim());
+
+      alert("QuickFix customer login successful!");
+
+    } catch (error) {
+      console.error("QuickFix OTP error:", error);
+
+      alert("OTP login failed: " + error.message);
+
+      if (recaptchaVerifier) {
+        recaptchaVerifier.clear();
+        recaptchaVerifier = null;
+      }
+    } finally {
+      button.disabled = false;
+    }
+  };
 </script>
 </body>
 </html>
