@@ -175,13 +175,16 @@ import {
     button.disabled = true;
 
     try {
-      if (!recaptchaVerifier) {
-        recaptchaVerifier = new RecaptchaVerifier(
-          auth,
-          "customerSendOtp",
-          { size: "invisible" }
-        );
-      }
+  if (recaptchaVerifier) {
+    await recaptchaVerifier.clear();
+    recaptchaVerifier = null;
+  }
+
+  recaptchaVerifier = new RecaptchaVerifier(
+    auth,
+    "recaptcha-container",
+    { size: "invisible" }
+  );
 
       const confirmation = await signInWithPhoneNumber(
         auth,
