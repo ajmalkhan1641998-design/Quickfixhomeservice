@@ -183,8 +183,12 @@ import {
   recaptchaVerifier = new RecaptchaVerifier(
     auth,
     "recaptcha-container",
-    { size: "invisible" }
-  );
+    {
+      size: "normal"
+    }
+);
+
+await recaptchaVerifier.render();
 
       const confirmation = await signInWithPhoneNumber(
         auth,
