@@ -98,15 +98,35 @@
     style="width:100%;padding:14px;margin:12px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"
   >
 
-  <button
-    id="customerSendOtp"
-    type="button"
-    onclick="sendQuickFixOTP()"
-    style="width:100%;padding:14px;background:#ff8a32;color:#17243a;border:0;border-radius:10px;font-weight:bold"
-  >
-    Send OTP
-  </button>
-<div id="recaptcha-container"></div>
+  
+<!-- Customer Password -->
+<label for="customerPassword">Password</label>
+
+<input
+  id="customerPassword"
+  type="password"
+  placeholder="Enter password (minimum 6 characters)"
+  minlength="6"
+  autocomplete="current-password"
+  style="width:100%;padding:14px;margin:12px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"
+>
+
+<button
+  type="button"
+  onclick="registerQuickFixCustomer()"
+  style="width:100%;padding:14px;background:#16a34a;color:white;border:0;border-radius:8px;margin:5px 0"
+>
+  Create Account
+</button>
+
+<button
+  type="button"
+  onclick="loginQuickFixCustomer()"
+  style="width:100%;padding:14px;background:#155a9c;color:white;border:0;border-radius:8px;margin:5px 0"
+>
+  Customer Login
+</button>
+
   <p style="font-size:13px;color:#777">
     Login securely to view your bookings.
   </p>
