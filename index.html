@@ -239,6 +239,17 @@
 
       alert("QuickFix login successful!");
 
+document.getElementById("customerLogin").style.display = "none";
+
+const bookingPage = document.getElementById("booking");
+
+if (bookingPage) {
+  bookingPage.style.display = "block";
+  bookingPage.scrollIntoView({ behavior: "smooth" });
+} else {
+  alert("Booking page section not found. Please check the HTML.");
+}
+
       console.log("Customer UID:", result.user.uid);
 
       // Continue to your customer booking page here.
