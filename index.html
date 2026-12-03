@@ -136,13 +136,15 @@
 <script src="app.js"></script>
   
 
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
   import {
     getAuth,
-    RecaptchaVerifier,
-    signInWithPhoneNumber
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
   } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
   const firebaseConfig = {
@@ -156,89 +158,91 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  auth.languageCode = "en";
 
-  let recaptchaVerifier = null;
-
-  window.sendQuickFixOTP = async function () {
+  // Convert Indian mobile number to Firebase login email
+  function getCustomerEmail() {
     const input = document.getElementById("customerPhone");
-    const button = document.getElementById("customerSendOtp");
-
     const digits = input.value.trim().replace(/\D/g, "");
 
-    let phone = "";
+    let phone = digits;
 
     if (digits.length === 10) {
-      phone = "+91" + digits;
-    } else if (digits.length === 12 && digits.startsWith("91")) {
-      phone = "+" + digits;
+      phone = "91" + digits;
     }
 
-    if (!/^\+91[6-9]\d{9}$/.test(phone)) {
-      alert("Enter a valid 10-digit Indian mobile number.");
-      return;
+    if (!/^91[6-9]\d{9}$/.test(phone)) {
+      throw new Error("Enter a valid 10-digit Indian mobile number.");
     }
 
-    button.disabled = true;
-    button.textContent = "Sending OTP...";
+    return phone + "@quickfix-login.com";
+  }
 
+  function getCustomerPassword() {
+    const input = document.getElementById("customerPassword");
+
+    if (!input || input.value.length < 6) {
+      throw new Error("Password must contain at least 6 characters.");
+    }
+
+    return input.value;
+  }
+
+  // Customer registration
+  window.registerQuickFixCustomer = async function () {
     try {
-      if (recaptchaVerifier) {
-        recaptchaVerifier.clear();
-        recaptchaVerifier = null;
-      }
+      const email = getCustomerEmail();
+      const password = getCustomerPassword();
 
-      recaptchaVerifier = new RecaptchaVerifier(
-        auth,
-        "recaptcha-container",
-        {
-          size: "normal"
-        }
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
       );
 
-      await recaptchaVerifier.render();
+      alert("QuickFix registration successful!");
 
-      const confirmation = await signInWithPhoneNumber(
-        auth,
-        phone,
-        recaptchaVerifier
+      console.log("Customer UID:", result.user.uid);
+
+    } catch (error) {
+      console.error(error);
+      alert("Registration error: " + error.message);
+    }
+  };
+
+  // Customer login
+  window.loginQuickFixCustomer = async function () {
+    try {
+      const email = getCustomerEmail();
+      const password = getCustomerPassword();
+
+      const result = await signInWithEmailAndPassword(
+        auth, email, password
       );
-
-      window.confirmationResult = confirmation;
-
-      const otp = prompt("Enter the 6-digit OTP sent to " + phone);
-
-      if (!otp) {
-        alert("OTP verification cancelled.");
-        return;
-      }
-
-      if (!/^\d{6}$/.test(otp.trim())) {
-        alert("Enter a valid 6-digit OTP.");
-        return;
-      }
-
-      const result = await confirmation.confirm(otp.trim());
 
       alert("QuickFix login successful!");
 
-      console.log("Logged in user:", result.user.uid);
+      console.log("Customer UID:", result.user.uid);
+
+      // Continue to your customer booking page here.
 
     } catch (error) {
-      console.error("QuickFix OTP error:", error);
+      console.error(error);
 
-      alert("OTP Error: " + error.code + "\n" + error.message);
-
-      if (recaptchaVerifier) {
-        recaptchaVerifier.clear();
-        recaptchaVerifier = null;
+      if (error.code === "auth/invalid-credential") {
+        alert("Incorrect mobile number or password.");
+      } else {
+        alert("Login error: " + error.message);
       }
-
-    } finally {
-      button.disabled = false;
-      button.textContent = "Send OTP";
     }
   };
+
+  window.logoutQuickFixCustomer = async function () {
+    try {
+      await signOut(auth);
+      alert("Logged out successfully.");
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
 </script>
 </body>
 </html>
